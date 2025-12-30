@@ -41,7 +41,7 @@ void Alarm::Pause(int howLong)	//howlong单位为中断次数
 	(void)interrupt->SetLevel(oldLevel);
 }
 
-void check(int which)
+void check(long which)
 {
 	while (Alarm::instance->waiters!=0)
 	{

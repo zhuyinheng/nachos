@@ -60,7 +60,7 @@
 enum ThreadStatus { JUST_CREATED, RUNNING, READY, BLOCKED };
 
 // external function, dummy routine whose sole job is to call Thread::Print
-extern void ThreadPrint(int arg);	 
+extern void ThreadPrint(long arg);	 
 
 // The following class defines a "thread control block" -- which
 // represents a single thread of execution.
@@ -77,8 +77,8 @@ class Thread {
   private:
     // NOTE: DO NOT CHANGE the order of these first two members.
     // THEY MUST be in this position for SWITCH to work.
-    int* stackTop;			 // the current stack pointer
-    int machineState[MachineStateSize];  // all registers except for stackTop
+    long* stackTop;			 // the current stack pointer
+    long machineState[MachineStateSize];  // all registers except for stackTop
 
   public:
     Thread(char* debugName,int priority=1);		// initialize a Thread
@@ -89,7 +89,7 @@ class Thread {
 
     // basic thread operations
 
-    void Fork(VoidFunctionPtr func, int arg); 	// Make thread run (*func)(arg)
+    void Fork(VoidFunctionPtr func, long arg); 	// Make thread run (*func)(arg)
     void Yield();  				// Relinquish the CPU if any 
 						// other thread is runnable
     void Sleep();  				// Put the thread to sleep and 
@@ -108,13 +108,13 @@ class Thread {
     
 	int priority;           //priority of the thread
 
-    int* stack; 	 		// Bottom of the stack 
+    long* stack; 	 		// Bottom of the stack 
 					// NULL if this is the main thread
 					// (If NULL, don't deallocate stack)
     ThreadStatus status;		// ready, running or blocked
     char* name;
 
-    void StackAllocate(VoidFunctionPtr func, int arg);
+    void StackAllocate(VoidFunctionPtr func, long arg);
     					// Allocate a stack for thread.
 					// Used internally by Fork()
 

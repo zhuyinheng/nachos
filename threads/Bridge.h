@@ -10,7 +10,7 @@
 #define ADV_TRAFFIC_LIGHT		//改进版红绿灯算法（动态调节）
 
 #if (defined BASIC_TRAFFIC_LIGHT )||(defined ADV_TRAFFIC_LIGHT )
-void TrafficLightManager(int whitch);
+void TrafficLightManager(long whitch);
 #endif
 
 

@@ -125,7 +125,7 @@
 #define StartupPCState  (S3/4-1)
 #endif 	// HOST_SNAKE
 
-#ifdef HOST_i386
+#if defined(HOST_i386) && !defined(__x86_64__)
 
 /* the offsets of the registers from the beginning of the thread object */
 #define _ESP     0
@@ -150,6 +150,33 @@
 #define InitialArg      %edx
 #define WhenDonePC      %edi
 #define StartupPC       %ecx
+#endif
+
+#if defined(HOST_i386) && defined(__x86_64__)
+
+/* the offsets of the registers from the beginning of the thread object (64-bit) */
+#define _ESP     0
+#define _EAX     8
+#define _EBX     16
+#define _ECX     24
+#define _EDX     32
+#define _EBP     40
+#define _ESI     48
+#define _EDI     56
+#define _PC      64
+
+/* These definitions are used in Thread::AllocateStack(). */
+#define PCState         (_PC/8-1)
+#define FPState         (_EBP/8-1)
+#define InitialPCState  (_ESI/8-1)
+#define InitialArgState (_EDX/8-1)
+#define WhenDonePCState (_EDI/8-1)
+#define StartupPCState  (_ECX/8-1)
+
+#define InitialPC       %rsi
+#define InitialArg      %rdx
+#define WhenDonePC      %rdi
+#define StartupPC       %rcx
 #endif
 
 #endif // SWITCH_H

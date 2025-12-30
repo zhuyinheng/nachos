@@ -58,7 +58,7 @@ extern void Cleanup();
 //		whether it needs it or not.
 //----------------------------------------------------------------------
 static void
-TimerInterruptHandler(int dummy)
+TimerInterruptHandler(long dummy)
 {
 	if(dummy==1)
 	{

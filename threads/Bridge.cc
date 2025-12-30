@@ -143,7 +143,7 @@ void Bridge::ExitBridge(int direc)
 
 #ifdef BASIC_TRAFFIC_LIGHT		//基础版红绿灯算法
 
-void TrafficLightManager(int whitch)
+void TrafficLightManager(long whitch)
 {
 	while (!Bridge::instance->finished)
 	{
@@ -256,7 +256,7 @@ void Bridge::switch_status()
 
 #ifdef ADV_TRAFFIC_LIGHT		//改进版红绿灯算法（动态调节）
 
-void TrafficLightManager(int whitch)
+void TrafficLightManager(long whitch)
 {
 	while (!Bridge::instance->finished)
 	{

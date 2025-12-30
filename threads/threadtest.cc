@@ -53,7 +53,7 @@ void RemoveList(int N, DLList *list);
 //----------------------------------------------------------------------
 
 void
-SimpleThread(int which)
+SimpleThread(long which)
 {
     int num;
     
@@ -80,7 +80,7 @@ ThreadTest1()
 //----------------------------------------------------------------------
 
 void
-TestDllist_producer(int which)
+TestDllist_producer(long which)
 {
 
 	while (true)
@@ -100,7 +100,7 @@ TestDllist_producer(int which)
 }
 
 void
-TestDllist_consumer(int which)
+TestDllist_consumer(long which)
 {
 	while (true)
 	{
@@ -150,7 +150,7 @@ ThreadTest2()
 //----------------------------------------------------------------------
 
 void
-TestTable_producer(int which)
+TestTable_producer(long which)
 {
 
 	while (true)
@@ -167,7 +167,7 @@ TestTable_producer(int which)
 }
 
 void
-TestTable_consumer(int which)
+TestTable_consumer(long which)
 {
 	while (true)
 	{
@@ -228,7 +228,7 @@ ThreadTest3()
 //----------------------------------------------------------------------
 
 void
-TestBuffer_producer(int which)
+TestBuffer_producer(long which)
 {
 
 	while (true)
@@ -251,7 +251,7 @@ TestBuffer_producer(int which)
 }
 
 void
-TestBuffer_consumer(int which)
+TestBuffer_consumer(long which)
 {
 	while (true)
 	{
@@ -303,7 +303,7 @@ ThreadTest4()
 //----------------------------------------------------------------------
 
 void
-TestEventBarrier_runing(int which)
+TestEventBarrier_runing(long which)
 {
 	barrier->Wait();
 	for (int i = 0; i < 1000; ++i)
@@ -323,7 +323,7 @@ TestEventBarrier_runing(int which)
 }
 
 void
-TestEventBarrier_signal(int which)
+TestEventBarrier_signal(long which)
 {
 	printf("----%s signaled-----\n", currentThread->getName());
 	barrier->Signal();
@@ -349,16 +349,16 @@ ThreadTest5()
 //  test Alarm
 //----------------------------------------------------------------------
 
-void TestAlarm1(int time)
+void TestAlarm1(long time)
 {
 	printf("set %s %d\n", currentThread->getName(), time);
 	Alarm::instance->Pause(time);
 	printf("%s wake up at %d ticks\n", currentThread->getName(), stats->totalTicks);
 }
 
-void TestAlarm(int time)
+void TestAlarm(long time)
 {
-	printf("set %s %d\n", currentThread->getName(), time);
+	printf("set %s %ld\n", currentThread->getName(), time);
 	Alarm::instance->Pause(time);
 	printf("%s wake up at %d ticks\n", currentThread->getName(), stats->totalTicks);
 	if(time==3)
@@ -413,7 +413,7 @@ int should_start_time = 0;    	//当前进程应当开始的时间
 
 
 void
-TestBridge(int which)
+TestBridge(long which)
 {
 	int rand_time = Random() % random_come_time;   //随机时间间隔
 	should_start_time += rand_time;
@@ -477,7 +477,7 @@ int max_turnaroundtime = 0;
 int min_turnaroundtime = 2147483645;
 
 void
-TestElevatorRider(int which)
+TestElevatorRider(long which)
 {	
 	int srcfloor;
 	int dstfloor;
@@ -511,7 +511,7 @@ TestElevatorRider(int which)
 }
 
 void
-TestElevatorControl(int which)
+TestElevatorControl(long which)
 {
 #ifdef MULTIPLE_ELEVATOR
 	Building::instance->getElevator(which)->ElevatorControl();

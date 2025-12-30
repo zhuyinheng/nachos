@@ -56,8 +56,8 @@ static Semaphore *writeDone;
 // 	Wake up the thread that requested the I/O.
 //----------------------------------------------------------------------
 
-static void ReadAvail(int arg) { readAvail->V(); }
-static void WriteDone(int arg) { writeDone->V(); }
+static void ReadAvail(long arg) { readAvail->V(); }
+static void WriteDone(long arg) { writeDone->V(); }
 
 //----------------------------------------------------------------------
 // ConsoleTest

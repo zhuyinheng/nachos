@@ -368,7 +368,7 @@ ReadFromSocket(int sockID, char *buffer, int packetSize)
 
     if (retVal != packetSize) {
         perror("in recvfrom");
-        printf("called: %x, got back %d, %d\n", (unsigned int) buffer, retVal, errno);
+        printf("called: %lx, got back %d, %d\n", (unsigned long) buffer, retVal, errno);
     }
     ASSERT(retVal == packetSize);
 }
@@ -397,10 +397,16 @@ SendToSocket(int sockID, char *buffer, int packetSize, char *toName)
 //	hitting ctl-C.
 //----------------------------------------------------------------------
 
-void 
+static VoidNoArgFunctionPtr abortFunc = NULL;
+static void signalWrapper(int dummy) {
+    if (abortFunc) abortFunc();
+}
+
+void
 CallOnUserAbort(VoidNoArgFunctionPtr func)
 {
-    (void)signal(SIGINT, (VoidFunctionPtr) func);
+    abortFunc = func;
+    (void)signal(SIGINT, signalWrapper);
 }
 
 //----------------------------------------------------------------------

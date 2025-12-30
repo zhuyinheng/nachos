@@ -26,7 +26,7 @@
 #define DiskSize 	(MagicSize + (NumSectors * SectorSize))
 
 // dummy procedure because we can't take a pointer of a member function
-static void DiskDone(int arg) { ((Disk *)arg)->HandleInterrupt(); }
+static void DiskDone(long arg) { ((Disk *)arg)->HandleInterrupt(); }
 
 //----------------------------------------------------------------------
 // Disk::Disk()
@@ -129,7 +129,7 @@ Disk::ReadRequest(int sectorNumber, char* data)
     active = TRUE;
     UpdateLast(sectorNumber);
     stats->numDiskReads++;
-    interrupt->Schedule(DiskDone, (int) this, ticks, DiskInt);
+    interrupt->Schedule(DiskDone, (long)this, ticks, DiskInt);
 }
 
 void
@@ -149,7 +149,7 @@ Disk::WriteRequest(int sectorNumber, char* data)
     active = TRUE;
     UpdateLast(sectorNumber);
     stats->numDiskWrites++;
-    interrupt->Schedule(DiskDone, (int) this, ticks, DiskInt);
+    interrupt->Schedule(DiskDone, (long)this, ticks, DiskInt);
 }
 
 //----------------------------------------------------------------------

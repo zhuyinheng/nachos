@@ -265,7 +265,7 @@ SWITCH
 
 #endif
 
-#ifdef HOST_i386
+#if defined(HOST_i386) && !defined(__x86_64__)
 
         .text
         .align  2
@@ -338,6 +338,80 @@ SWITCH:
         movl    _PC(%eax),%eax          # restore return address into eax
         movl    %eax,4(%esp)            # copy over the ret address on the stack
         movl    _eax_save,%eax
+
+        ret
+
+#endif
+
+#if defined(HOST_i386) && defined(__x86_64__)
+/* x86_64 (64-bit) version */
+        .text
+        .align  8
+
+        .globl  ThreadRoot
+
+/* void ThreadRoot( void )
+**
+** expects the following registers to be initialized:
+**      rax     points to startup function (interrupt enable)
+**      rdx     contains inital argument to thread function
+**      rsi     points to thread function
+**      rdi     point to Thread::Finish()
+*/
+ThreadRoot:
+        pushq   %rbp
+        movq    %rsp,%rbp
+        pushq   InitialArg
+        call    *StartupPC
+        call    *InitialPC
+        call    *WhenDonePC
+
+        // NOT REACHED
+        movq    %rbp,%rsp
+        popq    %rbp
+        ret
+
+
+
+/* void SWITCH( thread *t1, thread *t2 )
+**
+** on entry, stack looks like this:
+**      16(rsp) ->              thread *t2
+**      8(rsp)  ->              thread *t1
+**       (rsp)  ->              return address
+*/
+        .comm   _rax_save,8
+
+        .globl  SWITCH
+SWITCH:
+        movq    %rax,_rax_save          # save the value of rax
+        movq    8(%rsp),%rax            # move pointer to t1 into rax
+        movq    %rbx,_EBX(%rax)         # save registers
+        movq    %rcx,_ECX(%rax)
+        movq    %rdx,_EDX(%rax)
+        movq    %rsi,_ESI(%rax)
+        movq    %rdi,_EDI(%rax)
+        movq    %rbp,_EBP(%rax)
+        movq    %rsp,_ESP(%rax)         # save stack pointer
+        movq    _rax_save,%rbx          # get the saved value of rax
+        movq    %rbx,_EAX(%rax)         # store it
+        movq    0(%rsp),%rbx            # get return address from stack into rbx
+        movq    %rbx,_PC(%rax)          # save it into the pc storage
+
+        movq    16(%rsp),%rax           # move pointer to t2 into rax
+
+        movq    _EAX(%rax),%rbx         # get new value for rax into rbx
+        movq    %rbx,_rax_save          # save it
+        movq    _EBX(%rax),%rbx         # retore old registers
+        movq    _ECX(%rax),%rcx
+        movq    _EDX(%rax),%rdx
+        movq    _ESI(%rax),%rsi
+        movq    _EDI(%rax),%rdi
+        movq    _EBP(%rax),%rbp
+        movq    _ESP(%rax),%rsp         # restore stack pointer
+        movq    _PC(%rax),%rax          # restore return address into rax
+        movq    %rax,8(%rsp)            # copy over the ret address on the stack
+        movq    _rax_save,%rax
 
         ret
 

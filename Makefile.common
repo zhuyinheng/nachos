@@ -30,10 +30,10 @@ CFLAGS = -g -Wall -Wshadow -traditional $(INCPATH) $(DEFINES) $(HOST) -DCHANGED
 
 # These definitions may change as the software is updated.
 # Some of them are also system dependent
-CPP= gcc -E -m32
-CC = g++ -m32
-LD = g++ -m32
-AS = as -32
+CPP= gcc -E
+CC = g++
+LD = g++
+AS = as
 
 PROGRAM = nachos
 
@@ -137,7 +137,7 @@ S_OFILES = switch.o
 OFILES = $(C_OFILES) $(S_OFILES)
 
 $(PROGRAM): $(OFILES)
-	$(LD) $(OFILES) $(LDFLAGS) -o $(PROGRAM)
+	$(LD) $(OFILES) $(LDFLAGS) -no-pie -o $(PROGRAM)
 
 $(C_OFILES): %.o:
 	$(CC) $(CFLAGS) -c $<
@@ -148,11 +148,11 @@ switch.o: ../threads/switch.s
 
 depend: $(CFILES) $(HFILES)
 	$(CC) $(INCPATH) $(DEFINES) $(HOST) -DCHANGED -M $(CFILES) > makedep
-	echo '/^# DO NOT DELETE THIS LINE/+2,$$d' >eddep
-	echo '$$r makedep' >>eddep
-	echo 'w' >>eddep
-	ed - Makefile < eddep
-	rm eddep makedep 
+	sed -i '/^# DO NOT DELETE THIS LINE/,$$d' Makefile
+	echo '# DO NOT DELETE THIS LINE -- make depend uses it' >> Makefile
+	echo '' >> Makefile
+	cat makedep >> Makefile
+	rm makedep
 	echo '# DEPENDENCIES MUST END AT END OF FILE' >> Makefile
 	echo '# IF YOU PUT STUFF HERE IT WILL GO AWAY' >> Makefile
 	echo '# see make depend above' >> Makefile

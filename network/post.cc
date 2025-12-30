@@ -147,11 +147,11 @@ MailBox::Get(PacketHeader *pktHdr, MailHeader *mailHdr, char *data)
 //	"arg" -- pointer to the Post Office managing the Network
 //----------------------------------------------------------------------
 
-static void PostalHelper(int arg)
+static void PostalHelper(long arg)
 { PostOffice* po = (PostOffice *) arg; po->PostalDelivery(); }
-static void ReadAvail(int arg)
+static void ReadAvail(long arg)
 { PostOffice* po = (PostOffice *) arg; po->IncomingPacket(); }
-static void WriteDone(int arg)
+static void WriteDone(long arg)
 { PostOffice* po = (PostOffice *) arg; po->PacketSent(); }
 
 //----------------------------------------------------------------------
@@ -186,14 +186,14 @@ PostOffice::PostOffice(NetworkAddress addr, double reliability, int nBoxes)
     boxes = new MailBox[nBoxes];
 
 // Third, initialize the network; tell it which interrupt handlers to call
-    network = new Network(addr, reliability, ReadAvail, WriteDone, (int) this);
+    network = new Network(addr, reliability, ReadAvail, WriteDone, (long)this);
 
 
 // Finally, create a thread whose sole job is to wait for incoming messages,
 //   and put them in the right mailbox. 
     Thread *t = new Thread("postal worker");
 
-    t->Fork(PostalHelper, (int) this);
+    t->Fork(PostalHelper, (long)this);
 }
 
 //----------------------------------------------------------------------
